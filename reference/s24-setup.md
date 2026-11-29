@@ -2,10 +2,28 @@
 
 ## S Pen controls Camera video
 
-- Double press of the S Pen button: start and stop recording.
-- Single press: pause and resume, while recording.
-- Built with Samsung Modes and Routines, Good Lock Routines+ (touch macro) and S Pen Air actions.
-- Delay is about 0.3 to 0.5 seconds. Pawan accepted it.
+| S Pen button | What happens in Samsung Camera (Video mode) | Who does it |
+|---|---|---|
+| Double press | Start or stop recording. | Air actions > App actions > Camera > Double press = "Take picture/record video". |
+| Press and hold (about 1 second) | Pause or resume recording. | Samsung Camera itself. It is fixed and has no setting. |
+| Single press | Nothing. | Air actions > App actions > Camera > Single press = "Do nothing". |
+
+No routine, macro or extra app is involved. Logs to check a test:
+`adb logcat -d -v time | grep -E "onButtonEvent|AbstractRecordingModePresenter"`.
+Camera logs `onRecordButtonClick`, `onRecordStopButtonClick`, `onPauseButtonClick` and `onResumeButtonClick`.
+
+Old setup, now disabled (not deleted): the Modes and Routines routines "S Pen Video Start Stop" and
+"S Pen Video Pause", with Good Lock Routines+ macros "Video Start Stop" and "Video Pause Resume".
+
+### Why single press cannot pause and resume (checked 2026-11-30)
+
+| Route | Result |
+|---|---|
+| Camera's own single press setting | Choices are only "Take picture/record video", "Switch cameras" and "Do nothing". |
+| Modes and Routines S Pen trigger | It ignores the same press type twice in a row, so every second press fails. |
+| Custom app using the hidden `spengestureservice` listener | `registerAirGestureListener` needs a Samsung platform signature. Other apps are refused without an error. |
+| Samsung S Pen Remote SDK (1.0.2, 2019) | Its phone service `RemoteSpenService` needs `ACCESS_AIRCOMMAND`, which is `signature` level. |
+| Longer hold (for example 3 seconds) to stop | The S Pen sends one `button_long_click` event with no length. Camera pauses at the start of the hold. |
 
 ## New phone videos copy to the Mac by themselves
 

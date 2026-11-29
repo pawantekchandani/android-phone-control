@@ -1,6 +1,6 @@
 ---
 name: android-phone-control
-description: See and control Pawan's Samsung S24 Ultra (or any Android phone) from the Mac over adb - screenshots, reading on-screen text, taps, swipes, typing, opening apps, installing from Play Store, changing settings, recording video, and editing app settings through their local API. Use when Pawan asks to do anything on his phone, change a phone setting, set up a phone app, or check the S Pen routines or the phone-to-Mac video sync.
+description: See and control Pawan's Samsung S24 Ultra (or any Android phone) from the Mac over adb - screenshots, reading on-screen text, taps, swipes, typing, opening apps, installing from Play Store, changing settings, recording video, and editing app settings through their local API. Use when Pawan asks to do anything on his phone, change a phone setting, set up a phone app, or check the S Pen camera controls or the phone-to-Mac video sync.
 ---
 
 # Android phone control over adb
@@ -95,4 +95,4 @@ adb pull /sdcard/DCIM/Camera/<file> <mac-dir>
 
 - Ask Pawan before deleting, paying, accepting terms or signing in. Never type passwords or PINs.
 - Report only the outcome to Pawan, in short simple sentences.
-- Current setup on Pawan's phone (S Pen routines, phone-to-Mac video sync): see `reference/s24-setup.md`.
+- Current setup on Pawan's phone (S Pen camera controls, phone-to-Mac video sync): see `reference/s24-setup.md`.
