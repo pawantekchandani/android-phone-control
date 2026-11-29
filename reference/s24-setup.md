@@ -12,7 +12,7 @@ No routine, macro or extra app is involved. Logs to check a test:
 `adb logcat -d -v time | grep -E "onButtonEvent|AbstractRecordingModePresenter"`.
 Camera logs `onRecordButtonClick`, `onRecordStopButtonClick`, `onPauseButtonClick` and `onResumeButtonClick`.
 
-Old setup, now disabled (not deleted): the Modes and Routines routines "S Pen Video Start Stop" and
+Old setup, deleted on 2026-11-30: the Modes and Routines routines "S Pen Video Start Stop" and
 "S Pen Video Pause", with Good Lock Routines+ macros "Video Start Stop" and "Video Pause Resume".
 
 ### Why single press cannot pause and resume (checked 2026-11-30)
